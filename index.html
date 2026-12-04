@@ -56,6 +56,15 @@ h1,h2{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;line-
 
 /* intro */
 .intro p.lead{font-size:clamp(19px,2.1vw,23px);line-height:1.5;max-width:40ch;margin:0}
+.peek{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.5vw,28px);margin-top:clamp(28px,4vw,44px)}
+.peek a{color:var(--ink);text-decoration:none;outline:none}
+.peek img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#fff;border:1px solid var(--line);border-radius:6px;transition:transform .25s,box-shadow .25s}
+.peek a:hover img,.peek a:focus-visible img{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.14)}
+.peek a:focus-visible img{outline:3px solid var(--acc);outline-offset:3px}
+.peek span{display:block;font-size:13px;font-weight:500;color:var(--acc);margin-top:12px}
+.peek b{display:block;font-size:16px;font-weight:600;line-height:1.35;margin-top:2px}
+@media (max-width:600px){.peek b{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.peek img{transition:none}.peek a:hover img,.peek a:focus-visible img{transform:none}}
 
 /* plates */
 .plate{border-top:1px solid var(--line)}
@@ -121,6 +130,11 @@ dialog button{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
   <section class="band intro" id="work">
     <div class="wrap">
       <p class="lead">This portfolio includes three projects: a reference map, a thematic map, and an interactive dashboard. The last two look at how people in Chicago reach essential services.</p>
+      <div class="peek">
+        <a href="#puerto-rico"><img src="img/puerto-rico.jpg" alt="" style="object-position:60% 50%"><span>Reference map</span><b>Puerto Rico and Its Outer Islands</b></a>
+        <a href="#hospitals"><img src="img/chicago-hospitals.jpg" alt="" style="object-position:50% 40%"><span>Thematic map</span><b>Chicago's Hospitals on the Income Map</b></a>
+        <a href="#snap"><img src="img/snap-dashboard.jpg" alt="" style="object-position:22% 50%"><span>Interactive dashboard</span><b>Where Chicago Shops with SNAP</b></a>
+      </div>
     </div>
   </section>
 
@@ -162,7 +176,7 @@ dialog button{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
       <div class="actions">
         <a class="btn" href="https://public.tableau.com/views/ChicagosSNAPShoppingMap/Dashboard1">Open in Tableau Public ↗</a>
       </div>
-      <p class="src"><b>Data</b> USDA SNAP Retailer Locator &nbsp;·&nbsp; <b>Basemap</b> © Mapbox © OpenStreetMap &nbsp;·&nbsp; <b>Software</b> Tableau Public</p>
+      <p class="src"><b>Data</b> USDA SNAP Retailer Locator; City of Chicago Data Portal (city boundaries) &nbsp;·&nbsp; <b>Basemap</b> © Mapbox © OpenStreetMap &nbsp;·&nbsp; <b>Software</b> Tableau Public</p>
     </div>
   </section>
 </main>
